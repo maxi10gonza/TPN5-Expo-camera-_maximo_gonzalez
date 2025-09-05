@@ -2,7 +2,7 @@ import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Alert, Button, StyleSheet, Text, View } from "react-native";
-import { recognizeFace } from "../services/faceApi"; // ✅ asegúrate de que services esté fuera de app/
+import { recognizeFace } from "../services/faceApi"; 
 
 export default function LoginFace() {
   const [isLoading, setIsLoading] = useState(false);
@@ -19,7 +19,7 @@ export default function LoginFace() {
 
       // Abrir la cámara
       const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images, // ⚠ aún válido en tu versión
+        mediaTypes: ImagePicker.MediaTypeOptions.Images, 
         allowsEditing: true,
         aspect: [1, 1],
         quality: 0.8,
@@ -29,14 +29,14 @@ export default function LoginFace() {
         setIsLoading(true);
 
         const imageUri = result.assets[0].uri;
-        console.log("URI de la imagen tomada:", imageUri); // 🔹 debug
+        console.log("URI de la imagen tomada:", imageUri); // debug
 
         // Enviar la foto al API para reconocimiento
         const response = await recognizeFace(imageUri);
 
-        console.log("Respuesta del API:", response); // 🔹 debug
+        console.log("Respuesta del API:", response); // debug
 
-        // ✅ Validación según tu API real
+        // Validación según tu API real
         if (response.matches && response.matches.length > 0) {
           Alert.alert(
             "Bienvenido",

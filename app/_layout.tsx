@@ -9,6 +9,7 @@ export default function RootLayout() {
       <Stack.Screen name="RegisterFace" options={{ title: 'Registro con Rostro' }} />
       <Stack.Screen name="facial-recognition" options={{ title: 'Reconocimiento Facial' }} />
       <Stack.Screen name="welcome" options={{ title: 'Bienvenido' }} />
+      <Stack.Screen name="products" options={{ title: 'Productos' }} />
     </Stack>
   );
 }
